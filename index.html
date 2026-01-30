@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Контактная книга | Элегантный органайзер</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/theme.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+</head>
+<body class="light-theme">
+
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">
+                <i class="fas fa-address-book"></i>
+                <h1>Contact<span>Book</span></h1>
+            </div>
+            <p class="app-subtitle">Элегантный органайзер контактов</p>
+        </div>
+        
+        <nav class="sidebar-nav">
+            <div class="nav-item active" data-view="contacts">
+                <i class="fas fa-users"></i>
+                <span>Все контакты</span>
+                <span class="badge" id="contactsCount">0</span>
+            </div>
+            <div class="nav-item" data-view="favorites">
+                <i class="fas fa-star"></i>
+                <span>Избранное</span>
+                <span class="badge" id="favoritesCount">0</span>
+            </div>
+            <div class="nav-item" data-view="recent">
+                <i class="fas fa-history"></i>
+                <span>Недавние</span>
+            </div>
+            <div class="nav-item" data-view="groups">
+                <i class="fas fa-folder"></i>
+                <span>Группы</span>
+            </div>
+        </nav>
+        
+        <div class="sidebar-footer">
+            <div class="theme-switcher">
+                <i class="fas fa-moon"></i>
+                <label class="switch">
+                    <input type="checkbox" id="themeToggle">
+                    <span class="slider"></span>
+                </label>
+                <i class="fas fa-sun"></i>
+            </div>
+            <button class="btn-help">
+                <i class="fas fa-question-circle"></i>
+                Помощь
+            </button>
+        </div>
+    </aside>
+    
+
+    <main class="main-content">
+
+        <header class="top-bar">
+            <div class="search-container">
+                <i class="fas fa-search"></i>
+                <input type="text" id="searchInput" placeholder="Поиск контактов по имени, телефону или email...">
+                <button class="clear-search" id="clearSearch">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div class="user-actions">
+                <button class="btn-icon" id="addContactBtn" title="Добавить контакт">
+                    <i class="fas fa-user-plus"></i>
+                </button>
+                <button class="btn-icon" id="exportBtn" title="Экспорт">
+                    <i class="fas fa-download"></i>
+                </button>
+                <button class="btn-icon" id="importBtn" title="Импорт">
+                    <i class="fas fa-upload"></i>
+                </button>
+                <div class="user-profile">
+                    <div class="avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div class="content-area">
+            <div class="left-panel">
+                <div class="card form-card">
+                    <div class="card-header">
+                        <h2><i class="fas fa-user-edit"></i> Новый контакт</h2>
+                        <div class="card-actions">
+                            <button class="btn-icon-sm" id="clearFormBtn" title="Очистить форму">
+                                <i class="fas fa-broom"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <form id="contactForm" class="animated-form">
+                        <div class="form-group floating-label">
+                            <input type="text" id="name" placeholder=" " required>
+                            <label for="name">
+                                <i class="fas fa-user"></i> Полное имя
+                            </label>
+                            <div class="form-line"></div>
+                        </div>
+                        
+                        <div class="form-group floating-label">
+                            <input type="tel" id="phone" placeholder=" " required>
+                            <label for="phone">
+                                <i class="fas fa-phone"></i> Телефон
+                            </label>
+                            <div class="form-line"></div>
+                        </div>
+                        
+                        <div class="form-group floating-label">
+                            <input type="email" id="email" placeholder=" ">
+                            <label for="email">
+                                <i class="fas fa-envelope"></i> Email (необязательно)
+                            </label>
+                            <div class="form-line"></div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="group">
+                                <i class="fas fa-tag"></i> Группа
+                            </label>
+                            <select id="group" class="select-custom">
+                                <option value="">Без группы</option>
+                                <option value="family">Семья</option>
+                                <option value="friends">Друзья</option>
+                                <option value="work">Работа</option>
+                                <option value="other">Другое</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="notes">
+                                <i class="fas fa-sticky-note"></i> Заметки
+                            </label>
+                            <textarea id="notes" placeholder="Дополнительная информация..." rows="3"></textarea>
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button type="submit" id="addBtn" class="btn btn-primary btn-gradient">
+                                <i class="fas fa-plus-circle"></i> Добавить контакт
+                            </button>
+                            <button type="button" id="updateBtn" class="btn btn-success btn-gradient" style="display: none;">
+                                <i class="fas fa-save"></i> Сохранить изменения
+                            </button>
+                            <button type="button" id="cancelBtn" class="btn btn-outline" style="display: none;">
+                                <i class="fas fa-times"></i> Отмена
+                            </button>
+                        </div>
+                    </form>
+                    
+                    <div class="form-stats">
+                        <div class="stat">
+                            <i class="fas fa-users"></i>
+                            <div>
+                                <span class="stat-value" id="totalContacts">0</span>
+                                <span class="stat-label">Всего контактов</span>
+                            </div>
+                        </div>
+                        <div class="stat">
+                            <i class="fas fa-star"></i>
+                            <div>
+                                <span class="stat-value" id="favoritesCountStat">0</span>
+                                <span class="stat-label">В избранном</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card details-card" id="contactDetails" style="display: none;">
+                    <div class="card-header">
+                        <h2><i class="fas fa-id-card"></i> Детали контакта</h2>
+                    </div>
+                    <div class="details-content">
+                        <div class="contact-avatar-large">
+                            <i class="fas fa-user-circle"></i>
+                        </div>
+                        <h3 id="detailName">-</h3>
+                        <p class="contact-meta" id="detailGroup">Без группы</p>
+                        
+                        <div class="contact-info">
+                            <div class="info-item">
+                                <i class="fas fa-phone"></i>
+                                <div>
+                                    <span class="info-label">Телефон</span>
+                                    <span class="info-value" id="detailPhone">-</span>
+                                </div>
+                            </div>
+                            <div class="info-item">
+                                <i class="fas fa-envelope"></i>
+                                <div>
+                                    <span class="info-label">Email</span>
+                                    <span class="info-value" id="detailEmail">Не указан</span>
+                                </div>
+                            </div>
+                            <div class="info-item">
+                                <i class="fas fa-calendar"></i>
+                                <div>
+                                    <span class="info-label">Добавлен</span>
+                                    <span class="info-value" id="detailCreated">-</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="details-notes">
+                            <h4><i class="fas fa-sticky-note"></i> Заметки</h4>
+                            <p id="detailNotes">Нет заметок</p>
+                        </div>
+                        
+                        <div class="details-actions">
+                            <button class="btn btn-outline" id="detailEditBtn">
+                                <i class="fas fa-edit"></i> Редактировать
+                            </button>
+                            <button class="btn btn-danger" id="detailDeleteBtn">
+                                <i class="fas fa-trash"></i> Удалить
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="right-panel">
+                <div class="card contacts-card">
+                    <div class="card-header">
+                        <h2><i class="fas fa-address-book"></i> Контакты</h2>
+                        <div class="view-controls">
+                            <button class="view-btn active" data-view="list">
+                                <i class="fas fa-list"></i>
+                            </button>
+                            <button class="view-btn" data-view="grid">
+                                <i class="fas fa-th-large"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="contacts-controls">
+                        <div class="filter-tabs">
+                            <button class="filter-tab active" data-filter="all">Все</button>
+                            <button class="filter-tab" data-filter="favorites">Избранное</button>
+                            <button class="filter-tab" data-filter="recent">Недавние</button>
+                            <button class="filter-tab" data-filter="family">Семья</button>
+                        </div>
+                        <button class="btn-icon" id="sortBtn" title="Сортировка">
+                            <i class="fas fa-sort-amount-down"></i>
+                        </button>
+                    </div>
+
+                    <div class="contacts-container" id="contactsContainer">
+                        <div class="empty-state animate__animated animate__fadeIn" id="emptyState">
+                            <div class="empty-state-icon">
+                                <i class="fas fa-address-book"></i>
+                            </div>
+                            <h3>Ваша контактная книга пуста</h3>
+                            <p>Добавьте первый контакт или загрузите демо-данные</p>
+                            <button class="btn btn-primary btn-gradient" id="addFirstContactBtn">
+                                <i class="fas fa-user-plus"></i> Добавить контакт
+                            </button>
+                            <button class="btn btn-outline" id="loadDemoBtn">
+                                <i class="fas fa-magic"></i> Загрузить демо-данные
+                            </button>
+                        </div>
+
+                        <div class="contacts-list" id="contactsList"></div>
+                        <div class="contacts-grid" id="contactsGrid" style="display: none;"></div>
+                    </div>
+                    
+                    <div class="pagination" id="pagination" style="display: none;">
+                        <button class="page-btn" id="prevPage">
+                            <i class="fas fa-chevron-left"></i>
+                        </button>
+                        <span class="page-info" id="pageInfo">Страница 1 из 1</span>
+                        <button class="page-btn" id="nextPage">
+                            <i class="fas fa-chevron-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <footer class="main-footer">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Контактная книга</h4>
+                    <p>Элегантный органайзер ваших контактов</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Функции</h4>
+                    <p>Добавление • Поиск • Редактирование • Экспорт</p>
+                </div>
+                <div class="footer-section">
+                    <p class="footer-note">
+                        <i class="fas fa-info-circle"></i>
+                        Все данные сохраняются в вашем браузере
+                    </p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 Контактная книга. Все права защищены.</p>
+                <div class="footer-links">
+                    <a href="#" class="footer-link">Политика конфиденциальности</a>
+                    <a href="#" class="footer-link">Условия использования</a>
+                    <a href="#" class="footer-link">Поддержка</a>
+                </div>
+            </div>
+        </footer>
+    </main>
+    
+    <div class="modal-overlay" id="modalOverlay"></div>
+
+    <div class="modal" id="confirmModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle">Подтверждение действия</h3>
+                <button class="modal-close" id="modalClose">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="modal-icon">
+                    <i class="fas fa-exclamation-triangle"></i>
+                </div>
+                <p id="modalMessage">Вы уверены, что хотите выполнить это действие?</p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" id="modalCancel">Отмена</button>
+                <button class="btn btn-danger" id="modalConfirm">Подтвердить</button>
+            </div>
+        </div>
+    </div>
+    
+    <div class="modal" id="importExportModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="ieModalTitle">Импорт/Экспорт</h3>
+                <button class="modal-close" id="ieModalClose">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="ie-options">
+                    <div class="ie-option" id="exportOption">
+                        <div class="ie-icon">
+                            <i class="fas fa-download"></i>
+                        </div>
+                        <h4>Экспорт контактов</h4>
+                        <p>Сохраните все контакты в файл JSON</p>
+                        <button class="btn btn-primary btn-gradient" id="exportNowBtn">
+                            <i class="fas fa-file-export"></i> Экспортировать
+                        </button>
+                    </div>
+                    
+                    <div class="ie-option" id="importOption">
+                        <div class="ie-icon">
+                            <i class="fas fa-upload"></i>
+                        </div>
+                        <h4>Импорт контактов</h4>
+                        <p>Загрузите контакты из файла JSON</p>
+                        <div class="file-upload">
+                            <label for="fileInput" class="btn btn-outline">
+                                <i class="fas fa-folder-open"></i> Выбрать файл
+                            </label>
+                            <input type="file" id="fileInput" accept=".json" style="display: none;">
+                            <span id="fileName">Файл не выбран</span>
+                        </div>
+                        <button class="btn btn-success btn-gradient" id="importNowBtn" disabled>
+                            <i class="fas fa-file-import"></i> Импортировать
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="toast-container" id="toastContainer"></div>
+    
+    <div class="progress-bar" id="progressBar">
+        <div class="progress-fill" id="progressFill"></div>
+    </div>
+    
+    <script src="js/app.js"></script>
+</body>
+</html>
